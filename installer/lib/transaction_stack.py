@@ -95,7 +95,7 @@ def seed(tx, root, state):
                     dst=safe_path(candidate,rel,data['subtree']); dst.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(src,dst)
 
 
-def plan(tx, root, stack, config, state):
+def plan(tx, root, stack, config, state, install_type="update"):
     candidate=tx/'candidate/serverfiles/left4dead2'
     state.mkdir(parents=True,exist_ok=True)
     incoming=files(candidate)
@@ -126,6 +126,10 @@ def plan(tx, root, stack, config, state):
     if candidate_overlay.exists():
         for registry in candidate_overlay.glob('*.json'):
             retained.update(json.loads(registry.read_text()).get('retained',[]))
+    # Operators manage database connections after the initial install.
+    database_config = 'addons/sourcemod/configs/databases.cfg'
+    if install_type != 'install' or os.path.lexists(root / database_config):
+        retained.add(database_config)
     for rel in retained:
         incoming.pop(rel,None); previous.discard(rel)
     policy=stack/'final-policy.json'
@@ -344,7 +348,7 @@ def migrate(tx, root, state):
 if __name__=='__main__':
     action=sys.argv[1]; tx=Path(sys.argv[2])
     if action=='seed': seed(tx,Path(sys.argv[3]),Path(sys.argv[4]))
-    elif action=='plan': plan(tx,*(Path(p) for p in sys.argv[3:7]))
+    elif action=='plan': plan(tx,*(Path(p) for p in sys.argv[3:7]), *sys.argv[7:])
     elif action=='publish': publish(tx)
     elif action=='recover-legacy': recover_legacy(tx)
     elif action=='migrate': migrate(tx,Path(sys.argv[3]),Path(sys.argv[4]))

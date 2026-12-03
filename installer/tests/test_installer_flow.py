@@ -530,7 +530,7 @@ if [[ "$1" == stop ]]; then rm -f "$RUNNING"; else touch "$RUNNING"; fi
 
     def test_only_explicit_configs_survive_repeated_updates(self):
         self.hook.write_text(self.hook.read_text()+'''mkdir -p "$DIR_SOURCEMOD/configs" "$DIR_CFG/gamemode"
-printf default > "$DIR_SOURCEMOD/configs/databases.cfg"
+printf default > "$DIR_SOURCEMOD/configs/managed.cfg"
 printf default > "$DIR_SOURCEMOD/configs/hostname.cfg"
 printf default > "$DIR_SOURCEMOD/configs/private.cfg"
 printf default > "$DIR_CFG/autoexec.override.cfg"
@@ -541,20 +541,36 @@ printf default > "$DIR_CFG/gamemode/versus.cfg"
         sm=self.game/'addons/sourcemod/configs'
         # Existing configs without an old manifest follow the same explicit policy.
         sm.mkdir(parents=True)
-        (sm/'databases.cfg').write_text('old unregistered config')
+        (sm/'managed.cfg').write_text('old unregistered config')
         (sm/'hostname.cfg').write_text('gameserver identity')
         (sm/'private.cfg').write_text('private instance config')
         self.assertSuccess(self.run_install('install'))
         for _ in range(2):
-            (sm/'databases.cfg').write_text('local credentials fixture')
+            (sm/'managed.cfg').write_text('local managed fixture')
             (self.game/'cfg/autoexec.override.cfg').write_text('old override')
             (self.game/'cfg/gamemode/versus.cfg').write_text('old mode config')
             self.assertSuccess(self.run_install(extra={'STACK_REUSE_SOURCES':'true'}))
-            self.assertEqual((sm/'databases.cfg').read_text(),'default')
+            self.assertEqual((sm/'managed.cfg').read_text(),'default')
             self.assertEqual((sm/'hostname.cfg').read_text(),'gameserver identity')
             self.assertEqual((sm/'private.cfg').read_text(),'private instance config')
             self.assertEqual((self.game/'cfg/autoexec.override.cfg').read_text(),'default')
             self.assertEqual((self.game/'cfg/gamemode/versus.cfg').read_text(),'default')
+
+    def test_database_config_is_seeded_only_on_clean_install(self):
+        cfg = self.game / 'addons/sourcemod/configs/databases.cfg'
+        self.hook.write_text(self.hook.read_text() + """
+mkdir -p "$DIR_SOURCEMOD/configs"
+printf template > "$DIR_SOURCEMOD/configs/databases.cfg"
+""")
+        self.assertSuccess(self.run_install('install'))
+        self.assertEqual(cfg.read_text(), 'template')
+        cfg.write_text('manual configuration')
+        for mode in ('update', 'install'):
+            self.assertSuccess(self.run_install(mode))
+            self.assertEqual(cfg.read_text(), 'manual configuration')
+        cfg.unlink()
+        self.assertSuccess(self.run_install('update'))
+        self.assertFalse(cfg.exists())
 
     def test_prepared_cache_survives_ephemeral_directory_and_skips_hook(self):
         calls=self.base/'hook-calls'
