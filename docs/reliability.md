@@ -7,7 +7,7 @@ Se consultó develop remoto, sin utilizar main. Ramas de trabajo: codex/stack-re
 | Repositorio | Commit develop |
 |---|---|
 | Docker-L4D2-Competitive | 4f4c90f181833baf56d1357fa02c756d37d66466 |
-| Docker-L4D2-AoC | ba382210fdde0d9473d8c978c2cb5ab040132f9c |
+| Docker-L4D2-AoC-Competitive | ba382210fdde0d9473d8c978c2cb5ab040132f9c |
 | Docker-L4D2-AoC-Vanilla | efba8fcc1a2c7b62f007fad1eee49e25ca5ec25c |
 | AoC-L4D2-Competitive | 89a79afe06a18bff2252de2e635e61ecd077ea9c |
 
@@ -214,7 +214,7 @@ Antes de la primera adopción, configurar la variable de repositorio GitHub `AOC
 
 1. Integrar y validar la rama completa de la base, y construir una imagen develop con la API nueva. Preparar también el artefacto AoC corregido (paths y cargas excluidas); el nuevo validador final rechazará un artefacto antiguo incoherente.
 2. Integrar AoC-L4D2-Competitive y disponer de su artefacto develop corregido antes de probar la nueva imagen AoC sobre un volumen anterior.
-3. Integrar Docker-L4D2-AoC y construir contra el digest exacto de la base nueva.
+3. Integrar Docker-L4D2-AoC-Competitive y construir contra el digest exacto de la base nueva.
 4. Integrar Vanilla y construir contra el digest exacto de AoC del paso anterior. No reconstruir hijos contra una API base antigua.
 5. Validar las imágenes en volúmenes desechables. Solo después planificar la adopción en servidores; esta tarea no publica producción ni modifica sus volúmenes.
 
@@ -253,7 +253,7 @@ Validación ejecutada en el host, con exit code 0:
 | Directorio | Comando | Resultado |
 |---|---|---|
 | Docker-L4D2-Competitive | `bash scripts/test-stack.sh` | Sintaxis Bash y 31 pruebas offline |
-| Docker-L4D2-AoC | `bash scripts/test-stack.sh ../Docker-L4D2-Competitive` | Sintaxis/JSON, 2 pruebas de composición y fixtures del reconciliador |
+| Docker-L4D2-AoC-Competitive | `bash scripts/test-stack.sh ../Docker-L4D2-Competitive` | Sintaxis/JSON, 2 pruebas de composición y fixtures del reconciliador |
 | Docker-L4D2-AoC-Vanilla | `bash scripts/test-stack.sh ../Docker-L4D2-Competitive` | Sintaxis/JSON y 2 pruebas de composición |
 | AoC-L4D2-Competitive | `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -v` | 6 pruebas de dependencias, cargas y pipeline estructural |
 | Los cuatro workflows modificados | `actionlint -shellcheck='' <workflows>` (1.7.12) | Sin diagnósticos; shellcheck no instalado |
