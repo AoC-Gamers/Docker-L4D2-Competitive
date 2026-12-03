@@ -6,7 +6,7 @@ Ubuntu 26.04 → SteamCMD → LinuxGSM → Competitive → AoC → Vanilla.
 
 - [SteamCMD Docker](https://github.com/GameServerManagers/docker-steamcmd), [Dockerfile](https://github.com/GameServerManagers/docker-steamcmd/blob/main/Dockerfile), [entrypoint](https://github.com/GameServerManagers/docker-steamcmd/blob/main/docker-entrypoint.sh).
 - [LinuxGSM Docker](https://github.com/GameServerManagers/docker-linuxgsm), [Dockerfile](https://github.com/GameServerManagers/docker-linuxgsm/blob/main/Dockerfile).
-- [Competitive](https://github.com/AoC-Gamers/Docker-L4D2-Competitive), [AoC](https://github.com/AoC-Gamers/Docker-L4D2-AoC), [Vanilla](https://github.com/AoC-Gamers/Docker-L4D2-AoC-Vanilla).
+- [Competitive](https://github.com/AoC-Gamers/Docker-L4D2-Competitive), [AoC](https://github.com/AoC-Gamers/Docker-L4D2-AoC-Competitive), [Vanilla](https://github.com/AoC-Gamers/Docker-L4D2-AoC-Vanilla).
 - [Docker: procesos múltiples](https://docs.docker.com/engine/containers/multi-service_container/), [OpenSSH](https://man.openbsd.org/sshd), [no_new_privs](https://www.kernel.org/doc/html/latest/userspace-api/no_new_privs.html).
 
 Los entrypoints de SteamCMD/LinuxGSM son sustituidos por Competitive. Se heredan paquetes y configuración, incluida originalmente la regla sudo ilimitada. API 2 elimina esa regla y la dependencia de ejecutar hooks operativos como root.

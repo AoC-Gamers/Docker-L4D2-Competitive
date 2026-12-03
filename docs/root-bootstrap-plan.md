@@ -27,7 +27,7 @@ Cada workflow tiene tres jobs: `validate`, `image-test` y `build-and-push`. El �
 | Imagen | Revisión construida | CI exitoso | Digest publicado |
 |---|---|---|---|
 | Competitive | `8489370307ce7a7649549eb9264356af7303172a` | [40993720996](https://github.com/AoC-Gamers/Docker-L4D2-Competitive/actions/runs/40993720996) | `sha256:c590d4df57555cca574cea3b6bd7d24eee2e444e2e5d82baba17585d59e1817e` |
-| AoC | `4ae1f8eef071bf47d9464d5c1f77cd6b43aa970b` | [40994313891](https://github.com/AoC-Gamers/Docker-L4D2-AoC/actions/runs/40994313891) | `sha256:3af315fd98f808acf49ec08581008c337e45e7bc7688e74262812402cb08fbb2` |
+| AoC | `4ae1f8eef071bf47d9464d5c1f77cd6b43aa970b` | [40994313891](https://github.com/AoC-Gamers/Docker-L4D2-AoC-Competitive/actions/runs/40994313891) | `sha256:3af315fd98f808acf49ec08581008c337e45e7bc7688e74262812402cb08fbb2` |
 | Vanilla | `eca4a2491b2b8f8691166bffd54d2f9ac291001f` | [40994838493](https://github.com/AoC-Gamers/Docker-L4D2-AoC-Vanilla/actions/runs/40994838493) | `sha256:bef9f3c0d11fcb92153d15a67aa4c3be7d7bfbd75ac99e12fb48111d8b26826a` |
 
 Competitive usa `gameservermanagers/linuxgsm@sha256:dc42bda96f62345644d07ff30f2d9dba27262a1d80499149185071cef402d1b6`. El padre registrado por AoC coincide con el digest Competitive de la tabla; el de Vanilla coincide con el digest AoC. Los commits posteriores de documentación con `[skip ci]` no requieren reconstruir estas imágenes.

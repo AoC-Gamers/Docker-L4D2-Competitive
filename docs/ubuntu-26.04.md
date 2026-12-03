@@ -74,7 +74,7 @@ resuelto para la etiqueta LinuxGSM 26.04 y registra ese digest con el artefacto.
 
 ## Consumir la imagen desde AoC
 
-Los Dockerfiles de AoC ya aceptan `BASE_IMAGE`. Desde Docker-L4D2-AoC, utiliza el
+Los Dockerfiles de AoC ya aceptan `BASE_IMAGE`. Desde Docker-L4D2-AoC-Competitive, utiliza el
 Compose de desarrollo directamente y pasa el artefacto local como padre:
 
 ```bash

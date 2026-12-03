@@ -36,7 +36,7 @@ Desde cada repositorio en develop:
 # Docker-L4D2-Competitive: 96 pruebas, OK; también sintaxis Bash.
 bash scripts/test-stack.sh
 
-# Docker-L4D2-AoC: 9 pruebas, OK; fixtures Bash del reconciliador, PASS.
+# Docker-L4D2-AoC-Competitive: 9 pruebas, OK; fixtures Bash del reconciliador, PASS.
 bash scripts/test-stack.sh ../Docker-L4D2-Competitive
 
 # Docker-L4D2-AoC-Vanilla: 6 pruebas, OK.
