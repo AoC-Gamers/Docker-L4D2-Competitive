@@ -108,15 +108,28 @@ docker-compose exec --user linuxgsm --workdir /data l4d2 /usr/local/libexec/l4d2
 
 ## Workshop
 
-Si usas el downloader del Workshop, la configuracion ya debe vivir en el arbol operativo del installer o stack, no en el layout anterior de scripts.
+En LinuxGSM 26.4.0 o posterior, configura `workshopmods` en
+`/data/config-lgsm/l4d2server/common.cfg`. Acepta IDs de artículos y
+colecciones separados por espacios. Deja la lista vacía si no usas Workshop.
 
-Ejemplo rapido:
+Si usabas el descargador anterior, reúne los IDs de `WORKSHOP_ITEMS` y
+`WORKSHOP_COLLECTIONS` en esa lista y cambia las comas por espacios. Si el descargador escribía en
+`left4dead2/addons`, comprueba después de la actualización que el VPK de
+cada ID migrado sea un enlace al archivo instalado en `serverfiles/workshop`.
 
 ```bash
-docker-compose exec --user linuxgsm --workdir /data l4d2 /usr/local/libexec/l4d2/login-shell
-cd /data/installer/bin
-./workshop_downloader.sh
+workshopmods="123456789 987654321"
 ```
+
+Para aplicar la lista, ejecuta el comando de LinuxGSM en una ventana de
+mantenimiento. Puede reiniciar el servidor si hay cambios.
+
+```bash
+docker compose exec --user linuxgsm l4d2 /usr/local/libexec/l4d2/login-shell -c '/app/l4d2server workshop-update'
+```
+
+El comando habitual `update` de LinuxGSM también actualiza los mods.
+[Documentación de Workshop de LinuxGSM](https://docs.linuxgsm.com/steamcmd/workshop).
 
 ## Problemas Comunes
 

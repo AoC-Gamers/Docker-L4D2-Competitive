@@ -235,9 +235,10 @@ Convenciones recomendadas:
 
 ## Workshop y Mapas
 
-### `installer/bin/workshop_downloader.sh`
+### Workshop de LinuxGSM
 
-Descarga y procesa contenido del Workshop.
+LinuxGSM lee los IDs de `workshopmods` y los procesa con `workshop-update`.
+Consulta la [configuración de Workshop](quick-start.md#workshop).
 
 ### `installer/bin/maps_l4d2center.sh`
 
@@ -277,5 +278,4 @@ Ver [flujo y límites operativos](scripts.md#installerbinmaps_l4d2centersh).
 | `instances-state.json` | `/data/installer/state/current/` | Estado actual de las instancias |
 | `cache/*.log` | `/data/installer/state/cache/` | Cache persistente de estado remoto por perfil |
 | `history/<deployment_id>/` | `/data/installer/state/history/` | Historial por despliegue |
-| `workshop_*.log` | `/data/installer/bin/` | Descargas de Workshop |
 | logs LinuxGSM | `/data/log/` | Runtime de las instancias |

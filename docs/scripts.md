@@ -164,14 +164,6 @@ Es un comando manual: no reinicia gameservers ni se añade al bootstrap. Program
 su ejecución en mantenimiento; el reemplazo del archivo no demuestra que un
 servidor en ejecución haya cargado la nueva versión del mapa.
 
-### `installer/bin/workshop_downloader.sh`
-
-Descarga y extrae contenido del Steam Workshop.
-
-### `installer/bin/workshop.py`
-
-Helper Python usado por el downloader del Workshop.
-
 ## Librerias del Installer
 
 ### `installer/lib/tools_stack.sh`
