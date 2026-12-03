@@ -148,7 +148,7 @@ stack_run_candidate() (
 stack_publish_transaction() {
     export STACK_PUBLICATION_FINALIZES_DEPLOY_STATE="${INSTALLER_MANAGED_DEPLOY_STATE:-false}"
     subsection "Plan managed-file publication"
-    stack_transaction_command plan "$STACK_TRANSACTION" "$DIR_LEFT4DEAD2" "$DIR_STACK" "$DIR_INSTALLER_CONFIG" "$STATE_ROOT"
+    stack_transaction_command plan "$STACK_TRANSACTION" "$DIR_LEFT4DEAD2" "$DIR_STACK" "$DIR_INSTALLER_CONFIG" "$STATE_ROOT" "$INSTALL_TYPE"
     subsection "Stop affected running instances"
     stack_quiesce_instances
     subsection "Publish managed files"

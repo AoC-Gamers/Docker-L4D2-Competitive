@@ -101,6 +101,8 @@ Los switches `STACK_TEST_FAIL_PUBLISH_AFTER` y `STACK_TEST_KILL_PUBLISH_AFTER` s
 
 `preserve-paths.json` y `instances_exclude.json` siguen siendo autoridad de conservación. Se instalan defaults de rutas preservadas que no existen en una instalación limpia. Los datos existentes de SourceMod, SQLite, dumps, chat, logs y el almacenamiento externo BanSystem no se copian al respaldo ni se restauran como archivos estáticos. Demos, mapas y archivos ajenos fuera de los árboles administrados permanecen fuera del plan.
 
+El instalador escribe `addons/sourcemod/configs/databases.cfg` únicamente durante una instalación limpia si falta el archivo. En instalaciones existentes el operador gestiona los cambios de conexión manualmente.
+
 Los archivos de `cfg/`, incluidos `autoexec.cfg`, `autoexec.override.cfg` y
 `gamemode/*`, siguen el contenido del artefacto remoto. En
 `addons/sourcemod/configs/` solo se conservan rutas existentes declaradas en

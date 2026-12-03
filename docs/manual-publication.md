@@ -141,6 +141,8 @@ credenciales e identidades particulares que deban sobrevivir a una actualizació
 No se decide preservación por hashes ni se importan automáticamente CFG locales
 al candidato, tampoco durante la primera migración.
 
+El instalador escribe `addons/sourcemod/configs/databases.cfg` únicamente durante una instalación limpia si falta el archivo. En instalaciones existentes el operador gestiona los cambios de conexión manualmente.
+
 Publicar `cfg/` superpone los archivos remotos: no vacía el directorio ni elimina
 archivos ausentes del artefacto nuevo, aunque aparecieran en manifiestos anteriores.
 La limpieza automática solo abarca los directorios SourceMod `extensions`,
