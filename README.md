@@ -13,7 +13,8 @@ El diseño actual separa tres capas:
 ```bash
 git clone https://github.com/AoC-Gamers/Docker-L4D2-Competitive.git
 cd Docker-L4D2-Competitive
-cp example.env .env
+cp .env.example .env
+cp .env.secrets.example .env.secrets
 docker-compose up -d
 ```
 
@@ -75,7 +76,7 @@ El framework operativo vive en `installer/`.
 
 ### Stack
 
-El catalogo instalable vive en `stack/`.
+El perfil público `default` instala [L4D2 Competitive Refined](https://github.com/AoC-Gamers/L4D2-Competitive-Refined) para Linux x86 desde `channel/latest`. Para probar `channel/develop`, configura `STACK_PROFILE=develop`. Los dos perfiles usan [el mismo hook](stack/hooks/refined.default.sh). Consulta los [archivos que conserva el instalador](docs/configuration.md#refined).
 
 - `stack/manifests/components.json`: define el catalogo completo de componentes y sus fuentes.
 - `stack/profiles/*.json`: selecciona componentes y overrides por entorno.

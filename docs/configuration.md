@@ -69,46 +69,51 @@ environment:
   - STACK_PROFILE=default
 ```
 
+### Refined
+
+| `STACK_PROFILE` | Canal | Archivo |
+|---|---|---|
+| `default` | `channel/latest` | `l4d2cr-linux-latest.zip` |
+| `develop` | `channel/develop` | `l4d2cr-linux-dev.zip` |
+
+Elige el perfil para cambiar de canal. Cada canal publica un ZIP con nombre propio.
+El instalador valida el manifiesto, la arquitectura Linux x86, las sumas SHA-256,
+Scoremod+ y Hibernation Manager. Prepara `base/` y después `competitive/` en
+cada instalación o actualización para que la publicación transaccional disponga
+del árbol completo de SourceMod. Solo incorpora `addons/`, `cfg/` y `scripts/`.
+
+El hook público deja fuera las DLL, las plantillas, `cfg/autoexec.cfg` y
+`cfg/server.cfg`. Instala `confogl_personalize.cfg`, `confogl_rates.cfg`,
+`sharedplugins.cfg` y `protectedplugins.cfg` en `cfg/` cuando faltan.
+Revisa tus listas de plugins al actualizar Refined. La caché del ZIP sigue
+disponible. La preparación se repite para respetar los archivos locales.
+En SourceMod, [las rutas preservadas](../stack/preserve-paths.json) incluyen
+la configuración de administradores y `core.cfg`. El instalador protege
+`databases.cfg` por separado. Verifica que el juego tenga su propio
+`left4dead2/whitelist.cfg` para `sv_consistency_fix.smx`.
+
 ### Overrides dinamicos
 
-Ademas del perfil, se pueden usar overrides puntuales:
-
-```env
-BRANCH_SIR=development
-RELEASE_TAG_BANSYSTEM=channel/develop
-```
-
-Flujo real:
-
-1. se carga el manifest
-2. se carga el profile activo
-3. se aplican los overrides de entorno
-4. `install_stack.sh` resuelve e instala los componentes resultantes
+Para componentes personalizados puedes definir `BRANCH_<CARPETA>` o
+`RELEASE_TAG_<CARPETA>`. El instalador combina el catálogo, el perfil
+y finalmente los overrides del entorno.
 
 ## Tipos de fuente soportados
 
 ### Git
 
-```json
-{
-  "source_type": "git",
-  "repo_url": "https://github.com/SirPlease/L4D2-Competitive-Rework.git",
-  "folder": "sir",
-  "branch": "master"
-}
-```
+Los componentes de tipo `git` usan `repo_url`, `folder` y `branch`.
 
 ### GitHub Release
 
 ```json
 {
   "source_type": "github_release",
-  "repo_url": "https://github.com/AoC-Gamers/BanSystem",
-  "folder": "bansystem",
+  "github_repo": "AoC-Gamers/L4D2-Competitive-Refined",
+  "folder": "refined",
   "branch": "default",
-  "release_tag": "latest",
-  "asset_name_glob": "*modular*.zip",
-  "github_token_env": "PRIVATE_RELEASE_TOKEN"
+  "release_tag": "channel/latest",
+  "asset_name": "l4d2cr-linux-latest.zip"
 }
 ```
 

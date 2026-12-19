@@ -1,10 +1,12 @@
 {
-  "sir": {
-    "source_type": "git",
-    "repo_url": "https://github.com/SirPlease/L4D2-Competitive-Rework.git",
-    "folder": "sir",
+  "refined": {
+    "source_type": "github_release",
+    "github_repo": "AoC-Gamers/L4D2-Competitive-Refined",
+    "release_tag": "channel/latest",
+    "asset_name": "l4d2cr-linux-latest.zip",
+    "folder": "refined",
     "branch": "default",
     "hook_required": true,
-    "prepare_cache": true
+    "prepare_cache": false
   }
 }

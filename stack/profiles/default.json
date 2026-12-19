@@ -1,6 +1,4 @@
 {
-  "components": [
-    "sir"
-  ],
+  "components": ["refined"],
   "overrides": {}
 }
