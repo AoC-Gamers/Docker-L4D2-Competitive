@@ -77,8 +77,10 @@ environment:
 | `develop` | `channel/develop` | `l4d2cr-linux-dev.zip` |
 
 Elige el perfil para cambiar de canal. Cada canal publica un ZIP con nombre propio.
-El instalador valida el manifiesto, la arquitectura Linux x86, las sumas SHA-256,
-Scoremod+ y Hibernation Manager. Prepara `base/` y después `competitive/` en
+El instalador comprueba la plataforma Linux x86 e ignora el catálogo de
+componentes del manifiesto. Verifica que ambas capas incluyan archivos en `addons/` y que
+su contenido coincida con las sumas SHA-256 declaradas. Refined define las rutas
+y valida los binarios y sus VDF al crear el ZIP. El instalador prepara `base/` y después `competitive/` en
 cada instalación o actualización para que la publicación transaccional disponga
 del árbol completo de SourceMod. Solo incorpora `addons/`, `cfg/` y `scripts/`.
 

@@ -11,12 +11,6 @@ import unittest
 
 STACK = Path(__file__).resolve().parents[2] / "stack"
 PHRASES = "addons/sourcemod/translations/spechud.phrases.txt"
-HIBERNATION = {
-    "addons/sourcemod/extensions/l4d2_hibernation.ext.2.l4d2.so":
-        b"\x7fELF\x01\x01\x01" + bytes(9) + b"\x03\x00\x03\x00" + bytes(32),
-    "addons/sourcemod/extensions/l4d2_hibernation.autoload": b"",
-    "addons/sourcemod/gamedata/l4d2_hibernation.games.txt": b"gamedata",
-}
 
 
 def write(path, content):
@@ -57,23 +51,11 @@ class RefinedTests(unittest.TestCase):
                         DIR_SOURCEMOD=str(self.game / "addons/sourcemod"),
                         STACK_PREPARING="true", STACK_ACTIVE_GAME_ROOT=str(self.root / "live"),
                         STACK_EXCLUSION_RECORD=str(self.root / "excluded.log"))
-        for path in ("metamod.vdf", "metamod/bin/metamod.2.l4d2.so", "metamod/sourcemod.vdf",
-                     "sourcemod/bin/sourcemod.2.l4d2.so", "sourcemod/plugins/antiflood.smx"):
-            write(self.release / "base/addons" / path, "base")
-        for path in ("tickrate_enabler.so", "l4dtoolz/l4dtoolz_mm.so", "metamod/stripper.vdf",
-                     "stripper/bin/stripper_mm_i486.so", "sourcemod/extensions/sourcescramble.ext.so",
-                     "sourcemod/plugins/left4dhooks.smx", "sourcemod/gamedata/left4dhooks.l4d2.txt",
-                     "sourcemod/plugins/optional/l4d2_hybrid_scoremod.smx",
-                     "sourcemod/plugins/optional/readyup.smx", "sourcemod/plugins/match_vote.smx",
-                     "sourcemod/plugins/optional/fix_pill_pass.smx",
-                     "sourcemod/plugins/fixes/l4d_votepoll_fix.smx"):
-            write(self.layer / "addons" / path, "refined")
-        for name, contents in HIBERNATION.items():
-            (self.layer / name).write_bytes(contents)
+        write(self.release / "base/addons/sourcemod/plugins/antiflood.smx", "base")
+        write(self.layer / "addons/example/runtime/custom.so", "refined")
+        write(self.layer / "addons/example.vdf", '"file" "addons/example/runtime/custom"')
         write(self.layer / "addons/sourcemod/extensions/windows.DLL", "windows")
         write(self.layer / PHRASES, "complete")
-        write(self.layer / "addons/tickrate_enabler.vdf", '"file" "addons/tickrate_enabler"')
-        write(self.layer / "addons/metamod/l4dtoolz.vdf", "addons/l4dtoolz/l4dtoolz_mm")
         write(self.layer / "scripts/test.nut", "script")
         write(self.layer / "cfg/generalfixes.cfg", "sm plugins load fixes/bequiet.smx\nkeep\n")
         write(self.release / "base/cfg/sourcemod/sm_warmode_on.cfg", "sm plugins load basebans.smx\nkeep\n")
@@ -82,9 +64,7 @@ class RefinedTests(unittest.TestCase):
         write(self.layer / "cfg/autoexec.cfg", "excluded default")
         write(self.layer / "cfg/confogl_personalize.cfg", "optional")
         write(self.release / "base/cfg/generalfixes.cfg", "overridden")
-        self.manifest = dict(platform="linux", architecture="x86", sha256=hashes(self.release),
-                             components={"l4d2_hybrid_scoremod": {"version": "3.0.0"},
-                                         "l4d2_hibernation": {"type": "extensions"}})
+        self.manifest = dict(platform="linux", architecture="x86", sha256=hashes(self.release))
 
     def prepare(self, action="install", valid=True):
         write(self.release / "manifest.json", json.dumps(self.manifest))
@@ -110,14 +90,12 @@ class RefinedTests(unittest.TestCase):
         for name in ("cfg/server.cfg", "addons/sourcemod/extensions/windows.DLL"):
             self.assertEqual(log.count(name + " (removed)"), 2)
         self.assertIn("addons/sourcemod/plugins/antiflood.smx", installed)
-        self.assertIn("addons/tickrate_enabler.so", installed)
+        for name in ("addons/example/runtime/custom.so", "addons/example.vdf"):
+            self.assertEqual(installed[name], self.manifest["sha256"]["competitive/" + name])
         self.assertIn("scripts/test.nut", installed)
-        self.assertIn("addons/metamod.vdf", installed)
         self.assertNotIn("manifest.json", installed)
         self.assertEqual((self.game / "cfg/generalfixes.cfg").read_text(),
                          (self.layer / "cfg/generalfixes.cfg").read_text())
-        for name, data in HIBERNATION.items():
-            self.assertEqual((self.game / name).read_bytes(), data)
 
     def test_existing_manual_cfg_stays_out_of_candidate(self):
         cfg = Path(self.env["STACK_ACTIVE_GAME_ROOT"]) / "cfg/confogl_personalize.cfg"
@@ -129,24 +107,13 @@ class RefinedTests(unittest.TestCase):
         self.prepare("update")
         self.assertEqual((self.game / "cfg/confogl_personalize.cfg").read_text(), "optional")
 
-    def test_reject_incomplete_hibernation_even_with_matching_checksums(self):
-        for name, contents in HIBERNATION.items():
-            with self.subTest(missing=name):
-                path = self.layer / name
-                path.unlink()
-                del self.manifest["sha256"]["competitive/" + name]
-                self.prepare(valid=False)
-                path.write_bytes(contents)
-                self.manifest["sha256"]["competitive/" + name] = hashlib.sha256(contents).hexdigest()
-        binary = next(name for name in HIBERNATION if name.endswith(".so"))
-        wrong = HIBERNATION[binary].replace(b"ELF\x01", b"ELF\x02")
-        (self.layer / binary).write_bytes(wrong)
-        self.manifest["sha256"]["competitive/" + binary] = hashlib.sha256(wrong).hexdigest()
-        self.prepare(valid=False)
-
-    def test_reject_release_before_hibernation(self):
-        del self.manifest["components"]["l4d2_hibernation"]
-        self.prepare(valid=False)
+    def test_component_catalog_is_ignored(self):
+        self.manifest["components"] = {"future_plugin": {"version": "custom"}}
+        self.prepare()
+        installed = hashes(self.game)
+        self.manifest["components"] = {}
+        self.prepare("update")
+        self.assertEqual(hashes(self.game), installed)
 
     def test_reject_missing_layers(self):
         for layer in ("base", "competitive"):
@@ -160,7 +127,7 @@ class RefinedTests(unittest.TestCase):
         self.manifest["platform"] = "win"
         self.prepare(valid=False)
         self.manifest["platform"] = "linux"
-        self.manifest["components"]["l4d2_hybrid_scoremod"]["version"] = "2.1"
+        self.manifest["architecture"] = "x86_64"
         self.prepare(valid=False)
 
     def test_reject_modified_extra_missing_and_linked_files(self):
@@ -176,12 +143,12 @@ class RefinedTests(unittest.TestCase):
         write(self.layer / "addons/extra.so", "unexpected")
         self.prepare(valid=False)
 
-    def test_reject_incomplete_manifest_and_active_destination(self):
+    def test_reject_layer_without_addons_and_active_destination(self):
         self.env["STACK_ACTIVE_GAME_ROOT"] = str(self.game)
         self.prepare(valid=False)
         self.env["STACK_ACTIVE_GAME_ROOT"] = str(self.root / "live")
-        (self.layer / PHRASES).unlink()
-        del self.manifest["sha256"]["competitive/" + PHRASES]
+        (self.layer / "addons").rename(self.root / "addons")
+        self.manifest["sha256"] = hashes(self.release)
         self.prepare(valid=False)
 
 
