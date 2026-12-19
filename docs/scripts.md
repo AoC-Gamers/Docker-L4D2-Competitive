@@ -226,7 +226,7 @@ Convencion:
 Ejemplos:
 
 ```text
-sir.default.sh
+refined.default.sh
 bansystem.develop.sh
 l4d2_commsuite.default.sh
 ```

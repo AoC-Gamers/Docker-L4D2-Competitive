@@ -1,0 +1,9 @@
+{
+  "components": ["refined"],
+  "overrides": {
+    "refined": {
+      "release_tag": "channel/develop",
+      "asset_name": "l4d2cr-linux-dev.zip"
+    }
+  }
+}

@@ -128,27 +128,6 @@ class ExclusionLogging(unittest.TestCase):
         self.assertEqual((destination / 'keep').read_text(), 'unrelated')
         self.assertFalse((destination / source.name).exists())
 
-    def test_sir_logs_named_and_discovered_exclusions(self):
-        source = self.root.parent / 'sir'
-        cfg = source / 'cfg'
-        addons = source / 'addons'
-        cfg.mkdir(parents=True)
-        addons.mkdir()
-        (cfg / 'server.cfg').write_text('excluded default')
-        dll = addons / 'windows binary.dll'
-        dll.write_text('excluded binary')
-        (addons / 'linux.so').write_text('keep')
-        hook = LIB.parents[1] / 'stack/hooks/sir.default.sh'
-        for download, status in [('true', 'removed'), ('false', 'absent')]:
-            result = self.bash('export DIR_CFG="$DIR_LEFT4DEAD2/cfg"; '
-                               'export DIR_SOURCEMOD="$DIR_LEFT4DEAD2/addons/sourcemod"; '
-                               'bash "$1" "$2" install "$3"', hook, source, download)
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertIn(f'{cfg / "server.cfg"} ({status})', result.stdout)
-            if download == 'true':
-                self.assertIn(f'{dll} (removed)', result.stdout)
-            self.assertEqual((self.root / 'addons/linux.so').read_text(), 'keep')
-
     def test_final_policy_logs_paths_and_exact_commands_when_present_or_absent(self):
         cfg = self.root / 'cfg'
         cfg.mkdir()

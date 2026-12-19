@@ -137,6 +137,21 @@ stack_replace_tree_if_present() {
     stack_replace_dir "$source_root/$relative_path" "$target_root"
 }
 
+# Prepare both Refined layers before a distribution edits its disposable tree.
+stack_prepare_refined() {
+    local source_root="${1:?Refined release directory required}" stage="${2:?Missing staging directory}"
+    local active candidate dll
+    if [[ "${STACK_PREPARING:-false}" == true ]]; then
+        active="$(realpath -m -- "${STACK_ACTIVE_GAME_ROOT:?Missing active game directory}")"
+        candidate="$(realpath -m -- "${DIR_LEFT4DEAD2:?Missing game directory}")"
+        case "$candidate/" in "$active/"*) error_exit "Refined preparation overlaps the active game tree" ;; esac
+    fi
+    python3 -B "$DIR_INSTALLER_LIB/refined_release.py" "$source_root" "$stage" || return
+    while IFS= read -r -d '' dll; do
+        stack_remove_files_if_present "$dll" || return
+    done < <(find "$stage/addons" -type f -iname '*.dll' -print0)
+}
+
 stack_install_addons_tree() {
     local source_root="$1"
     stack_install_tree_if_present "$source_root" "addons" "$DIR_LEFT4DEAD2"
